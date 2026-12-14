@@ -669,14 +669,14 @@ function upMis(){const m=LV[mission];$('lvp').style.display=$('lvn').style.displ
   $('ml').innerHTML=keys.map(k=>{const o=c[k]>=nd[k];if(o)ok++;return`<li class="${o?'ok':''}">${CATS[k].n}${nd[k]>1?`<span>${Math.min(c[k],nd[k])}/${nd[k]}</span>`:''}</li>`}).join('')+ex.map(e=>{const o=e[1]();if(o)ok++;return`<li class="${o?'ok':''}">${e[0]}</li>`}).join('')+`<li class="${misDone[mission]?'ok':''}">Oyna ve bayrağa ulaş</li>`;
   const tot=keys.length+ex.length;if(misOk>=0&&ok>misOk)sfx(ok==tot?'star':'tick',1);misOk=ok;misReady=ok==tot&&!misDone[mission];$('mPlay').classList.toggle('hint',misReady)}
 function setMis(n){panK='';const from=mission,cur=codeOf();if(playing)stop();cancel();mission=n;misOk=-1;try{localStorage.setItem('kk-lv',n)}catch(e){}let str=null;try{const v=localStorage.getItem(mkey());if(v&&v.length==W*H)str=v}catch(e){}
-  let carried=false;if(str==null){if(n&&from==n-1&&n>1){str=cur.replace(/8/g,'0');carried=true}else str=n?'':sample()}tut=false;setAll(str);if(carried&&n>=3)setAnc(n,gEnd());$('big').style.display='none';
-  note(n?'Seviye '+n+' · '+LV[n].t+(carried?': bayrak kaldırıldı. Level\'ı büyüt, sonra yeni bayrağı çiz.':': saydam çizimleri takip et.'):'Serbest mod: dilediğini çiz.')}
+  let carried=false;if(str==null){if(n&&from==n-1&&n>1){str=cur.replace(/8/g,'0');carried=true}else str=''}tut=false;setAll(str);if(carried&&n>=3)setAnc(n,gEnd());$('big').style.display='none';
+  note(n?'Seviye '+n+' · '+LV[n].t+(carried?': bayrak kaldırıldı. Level\'ı büyüt, sonra yeni bayrağı çiz.':': saydam çizimleri takip et.'):'Serbest mod: boş harita, dilediğini çiz. Hazır bir level görmek için soldaki Örnek\'e bas.')}
 $('lvp').onclick=()=>{if(mission>1)setMis(mission-1)};$('lvn').onclick=()=>{if(mission&&mission<unlocked())setMis(mission+1)};
 $('mch').onclick=()=>setMis(mission?0:unlocked());
 $('rst').onclick=()=>{setMenu(false);if(playing)stop();msg('İlerleme sıfırlansın mı?','Bütün seviye ilerlemen, çizdiğin haritalar ve rekorların silinir, oyun 1. seviyeden başlar. Bu geri alınamaz.',[['Vazgeç',()=>{$('big').style.display='none'},'on'],['Evet, sıfırla',()=>{
   try{for(let k=localStorage.length-1;k>=0;k--){const n=localStorage.key(k);if(n&&(n.startsWith(KEY)||n.startsWith('kk-best-')||n=='kk-lv'||n=='kk-lvdone'||n=='kk-erased'||n.startsWith('kk-anc-')))localStorage.removeItem(n)}}catch(e){}
   misDone={};tutErased=false;for(const k in ANC)delete ANC[k];mission=-1;setMis(1);placed=[];note('Sıfırlandı. 1. seviyeden başlıyorsun.')}]])};
-function upEmpty(){if(!cells.some(Boolean))tut=true}
+function upEmpty(){}
 function startTut(){swapAll('','Öğretici başladı: haritadaki saydam çizimin üstünden geç.');tut=true;setDrawer(false,1)}
 $('load').onclick=()=>{if(playing)return;const s=$('code').value.replace(/\D/g,'');if(s.length!=W*H||/9/.test(s)){flash('Kod geçersiz',W*H+' rakamlık bir level kodu yapıştır.');return}setAll(s);tut=false};
 $('copy').onclick=()=>{$('code').select();try{navigator.clipboard.writeText($('code').value).then(()=>{$('copy').textContent='Kopyalandı';setTimeout(()=>$('copy').textContent='Kopyala',1500)},()=>{})}catch(e){}};
@@ -829,7 +829,7 @@ function frame(now){goUpd();let dt=Math.min((now-lastT)/1000,.033);lastT=now;zm+
   if(tutOn()){tutWas=1;drawOv()}else{tutExp=0;tutSt=null;if(tutN)tutMark(0);if(tutWas){tutWas=0;drawOv()}}
   if(rej.length){rej=rej.filter(o=>now-o.t0<1600);drawOv()}
   s_now=s;music();R.render(scene,cam);requestAnimationFrame(frame)}
-let init=mission?'':sample();try{const s=localStorage.getItem(mkey());if(s&&s.length==W*H)init=s}catch(e){}
+let init='';try{const s=localStorage.getItem(mkey());if(s&&s.length==W*H)init=s}catch(e){}
 {let g=null;try{g=localStorage.getItem('karalakur-guide2')}catch(e){}setDrawer(g!=='0',1)}
 setAll(init);renderPreds();fit();setCam(0);vx=camX;requestAnimationFrame(frame);loadModel();upEmpty();upMis();
 
